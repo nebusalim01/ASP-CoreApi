@@ -1,4 +1,6 @@
-﻿using System.Data;
+﻿using Microsoft.AspNetCore.Components.RenderTree;
+using Microsoft.AspNetCore.Http.HttpResults;
+using System.Data;
 using System.Data.SqlClient;
 namespace CoreApi.Model
 {
@@ -58,6 +60,50 @@ namespace CoreApi.Model
                     con.Close();
                 }
                 throw;
+            }
+        }
+        public string DeleteDB(int id)
+        {
+            try
+            {
+                SqlCommand cmd = new SqlCommand("sp_delete", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@id", id);
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+                return ("OK...");
+            }
+            catch(Exception ex)
+            {
+                if (con.State == ConnectionState.Open)
+                {
+                    con.Close();
+                }
+                return (ex.Message.ToString()); 
+            }
+        }
+        public string UpdateDB(int id, employee_table objCls)
+        {
+            try
+            {
+                SqlCommand cmd = new SqlCommand("sp_profileUpdate", con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@id", id);
+                cmd.Parameters.AddWithValue("@addr", objCls.Emp_Address);
+                cmd.Parameters.AddWithValue("@sal", objCls.Emp_Salary);
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+                return ("OK...");
+            }
+            catch(Exception ex)
+            {
+                if (con.State == ConnectionState.Open)
+                {
+                    con.Close();
+                }
+                return (ex.Message.ToString());
             }
         }
     }

@@ -37,15 +37,19 @@ namespace CoreApi.Controllers
         }
 
         // PUT api/<EmpDetailsController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        [HttpPut]
+        [Route("UpdateEmp{id}")]
+        public void Put(int id, [FromBody] employee_table objcls)
         {
+            objdb.UpdateDB(id,objcls);
         }
 
         // DELETE api/<EmpDetailsController>/5
-        [HttpDelete("{id}")]
+        [HttpDelete]
+        [Route("deleteById{id}")]
         public void Delete(int id)
         {
+            objdb.DeleteDB(id);
         }
     }
 }
