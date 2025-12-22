@@ -21,7 +21,7 @@ namespace CoreApi.Controllers
 
         // GET api/<EmpDetailsController>/5
         [HttpGet]
-        [Route("getdetailsbyid{id}")]
+        [Route("getdetailsbyid/{id}")]
         public employee_table Get(int id)
         {
             var getdata = objdb.SelectAll().Where(x => x.Emp_Id == id).FirstOrDefault();
@@ -38,7 +38,7 @@ namespace CoreApi.Controllers
 
         // PUT api/<EmpDetailsController>/5
         [HttpPut]
-        [Route("UpdateEmp{id}")]
+        [Route("UpdateEmp/{id}")]
         public void Put(int id, [FromBody] employee_table objcls)
         {
             objdb.UpdateDB(id,objcls);
@@ -46,7 +46,7 @@ namespace CoreApi.Controllers
 
         // DELETE api/<EmpDetailsController>/5
         [HttpDelete]
-        [Route("deleteById{id}")]
+        [Route("deleteById/{id}")]
         public void Delete(int id)
         {
             objdb.DeleteDB(id);
